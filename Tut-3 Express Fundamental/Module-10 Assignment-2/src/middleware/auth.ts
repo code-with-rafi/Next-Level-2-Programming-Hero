@@ -32,12 +32,6 @@ const auth = (...roles : Role[])=>{
                         message : "User not found"
                     });
                 }
-                if(!user.rows[0].is_active){
-                    return res.status(403).json({
-                        success : false,
-                        message : "Forbidden"
-                    });
-                }
                 console.log(roles);
                 if(roles.length && !roles.includes(user.rows[0].role)){
                     return res.status(401).json({

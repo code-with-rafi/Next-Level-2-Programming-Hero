@@ -28,15 +28,15 @@ export const initDB = async ()=>{
                 category TEXT NOT NULL,
                 date TIMESTAMP NOT NULL, 
                 location TEXT NOT NULL,
-                total_seats INT NOT NULL,
+                total_seats INT NOT NULL CHECK (total_seats >= 0),
                 available_seats INT NOT NULL,
                 price NUMERIC(10,2) NOT NULL CHECK (price>=0), 
-                organizer_id INT NOT NULL,
+                organizer_id INT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
 
                 create_at TIMESTAMP DEFAULT NOW(),
                 updated_at TIMESTAMP DEFAULT NOW(),
 
-                FOREIGN KEY(organizer_id) REFERENCES users(id) ON DELETE CASCADE
+                CHECK (available_seats >= 0 AND available_seats <= total_seats)
             )
         `);
         await pool.query(`

@@ -5,8 +5,7 @@ import { logger } from "./middleware/logger";
 import cookieParser from "cookie-parser"
 import cors from "cors"
 import { eventRouter } from "./modules/event/event.route";
-import auth from "./middleware/auth";
-import { User_Role } from './types/index';
+
 
 const app = express();
 
@@ -27,7 +26,8 @@ app.get("/",(req,res)=>{
 
 
 app.use("/api/v1/auth",authRouter)
-app.use("/api/v1/events",auth(User_Role.organizer),eventRouter)
+app.use("/api/v1/events",eventRouter)
+
 
 
 export default app;
