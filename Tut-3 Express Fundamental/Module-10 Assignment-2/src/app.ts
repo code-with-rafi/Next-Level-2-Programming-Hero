@@ -1,12 +1,25 @@
 import express from "express"
 import config from "./config";
 import { authRouter } from "./modules/auth/auth.route";
+import { logger } from "./middleware/logger";
+import cookieParser from "cookie-parser"
+import cors from "cors"
+import { eventRouter } from "./modules/event/event.route";
+import auth from "./middleware/auth";
+import { User_Role } from './types/index';
 
 const app = express();
 
+const corsOptions = {
+    origin : [`http://localhost:${config.port}/`],
+    optionSuccessStatus : 200
+}
+app.use(cors(corsOptions))
+app.use(cookieParser())
 app.use(express.json())
 app.use(express.text())
 app.use(express.urlencoded({extended:true}))
+app.use(logger)
 
 app.get("/",(req,res)=>{
     res.send("hello world");
@@ -14,5 +27,7 @@ app.get("/",(req,res)=>{
 
 
 app.use("/api/v1/auth",authRouter)
+app.use("/api/v1/events",auth(User_Role.organizer),eventRouter)
+
 
 export default app;

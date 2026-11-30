@@ -39,6 +39,24 @@ export const initDB = async ()=>{
                 FOREIGN KEY(organizer_id) REFERENCES users(id) ON DELETE CASCADE
             )
         `);
+        await pool.query(`
+            CREATE TABLE IF NOT EXISTS bookings(
+                id SERIAL PRIMARY KEY,
+                event_id INT NOT NULL,
+                attendee_id INT NOT NULL, 
+                tickets_booked TEXT NOT NULL,
+                total_price TIMESTAMP NOT NULL, 
+                status VARCHAR(15) DEFAULT 'confirmed',
+                price NUMERIC(10,2) NOT NULL CHECK (price>=0), 
+                organizer_id INT NOT NULL,
+
+                create_at TIMESTAMP DEFAULT NOW(),
+                updated_at TIMESTAMP DEFAULT NOW(),
+
+                FOREIGN KEY(event_id) REFERENCES events(id) ON DELETE CASCADE,
+                FOREIGN KEY(attendee_id) REFERENCES users(id) ON DELETE CASCADE
+            )
+        `);
         console.log("Database created successfully");
     } catch (error) {
         console.log(error);
