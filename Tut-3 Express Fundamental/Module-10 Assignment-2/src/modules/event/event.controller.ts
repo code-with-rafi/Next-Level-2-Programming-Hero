@@ -53,9 +53,83 @@ const getAllEvents = async (req:Request,res:Response)=>{
     }
 }
 
+const getSingleEvents = async(req:Request,res:Response)=>{
+    try {
+        const {id} = req.params;
+        const result = await eventService.getSingleEventFromDb(id as string);
+        if(result.rowCount === 0){
+            return res.status(500).json({
+                status: false,
+                message: "Event Not Found"
+            });
+        }
+        return res.status(200).json({
+            status: true,
+            message: "Event Retrieved Successfully!!",
+            data: result.rows[0]
+        });
+    } catch (error:any) {
+        return res.status(500).json({
+            status: false,
+            message: error?.message,
+            error : error
+        });
+    }
+}
 
+const updateEvents = async (req:Request,res:Response)=>{
+    try {
+        const {id} = req.params;
+        const result = await eventService.updateEventInDb(req.body, id as string);
+        if(result.rowCount === 0){
+            return res.status(404).json({
+            status: false,
+            message: "User Not Found"
+        });
+        }
+        return res.status(200).json({
+            status: true,
+            message: "Event Updated Successfully!!",
+            data: result.rows[0]
+        });
+    } catch (error:any) {
+        return res.status(500).json({
+            status: false,
+            message: error?.message,
+            error : error
+        });
+    }
+}
+
+const deleteEvents = async (req:Request,res:Response)=>{
+    try {
+        const {id} = req.params;
+        const result = await eventService.deleteEventFromDb(id as string);
+        if(result.rowCount === 0){
+            return res.status(500).json({
+                status: false,
+                message: "Event Not Found"
+            });
+        }
+        return res.status(200).json({
+            status: true,
+            message: "Event Deleted Successfully!!",
+            data: result.rows[0]
+        });
+        
+    } catch (error:any) {
+        return res.status(500).json({
+            status: false,
+            message: error?.message,
+            error : error
+        });
+    }
+}
 
 export const eventController = {
     createEvent,
-    getAllEvents
+    getAllEvents,
+    getSingleEvents,
+    updateEvents,
+    deleteEvents
 }

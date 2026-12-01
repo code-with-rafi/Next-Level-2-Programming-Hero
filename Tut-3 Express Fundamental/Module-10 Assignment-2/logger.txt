@@ -64,3 +64,59 @@
  Method : GET | Url : /api/v1/events/ | Time : 1796018470886
 
  Method : GET | Url : /api/v1/events/ | Time : 1796018484813
+
+ Method : POST | Url : /api/v1/events/1 | Time : 1796034856328
+
+ Method : GET | Url : /api/v1/events/1 | Time : 1796034886914
+
+ Method : GET | Url : /api/v1/events/1 | Time : 1796035826023
+
+ Method : GET | Url : /api/v1/events/1 | Time : 1796035841329
+
+ Method : GET | Url : /api/v1/events/1 | Time : 1796096558904
+
+ Method : GET | Url : /api/v1/events/1 | Time : 1796096609559
+
+ Method : POST | Url : /api/v1/auth/login | Time : 1796097388332
+
+ Method : PUT | Url : /api/v1/events/1 | Time : 1796097481810
+
+ Method : PUT | Url : /api/v1/events/1 | Time : 1796097663297
+
+ Method : PUT | Url : /api/v1/events/1 | Time : 1796097687196
+
+ Method : PUT | Url : /api/v1/events/1 | Time : 1796097737547
+
+ Method : PUT | Url : /api/v1/events/1 | Time : 1796097791689
+
+ Method : PUT | Url : /api/v1/events/1 | Time : 1796097960345
+
+ Method : PUT | Url : /api/v1/events/1 | Time : 1796097993541
+
+ Method : PUT | Url : /api/v1/events/1 | Time : 1796098019993
+
+ Method : PUT | Url : /api/v1/events/1 | Time : 1796098091951
+
+ Method : PUT | Url : /api/v1/events/1 | Time : 1796098115291
+
+ Method : PUT | Url : /api/v1/events/1 | Time : 1796098229139
+
+ Method : PUT | Url : /api/v1/events/1 | Time : 1796098234679
+
+ Method : DELETE | Url : /api/v1/events/1 | Time : 1796098614778
+
+ Method : DELETE | Url : /api/v1/events/1 | Time : 1796098638725
+
+ Method : POST | Url : /api/v1/auth/login | Time : 1796098648617
+
+ Method : POST | Url : /api/v1/auth/referesh-token | Time : 1796098667861
+
+ Method : DELETE | Url : /api/v1/events/1 | Time : 1796098681184
+
+ Method : POST | Url : /api/v1/auth/login | Time : 1796098698506
+
+ Method : POST | Url : /api/v1/auth/referesh-token | Time : 1796098747183
+
+ Method : POST | Url : /api/v1/auth/referesh-token | Time : 1796098815853
+
+ Method : DELETE | Url : /api/v1/events/1 | Time : 1796098832219
