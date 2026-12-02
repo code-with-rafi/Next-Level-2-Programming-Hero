@@ -76,10 +76,11 @@ DATABASE_URL=postgresql://user:password@host:5432/dbname
 JWT_SECRET=Secret_key
 JWT_REFRESH_SECRET=Secret_key
 ```
-> **Create secret key** node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
+> **Create secret key :** node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
 
 
 | Variable | Description |
+| :--- | :--- |
 | PORT | The server listen on |
 | DATABASE_URL | PostgreSQL Connection Sring |
 | JWT_SECRET | Used to sign and verify JWTs |
