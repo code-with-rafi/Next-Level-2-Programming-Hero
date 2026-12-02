@@ -87,7 +87,7 @@ JWT_REFRESH_SECRET=Secret_key
 ## 🗄️ Database Schema
 ### `users`
 | Column | Type |	Constraints |
-| :--- | :--- |
+| :--- | :--- | :--- | 
 | id |	SERIAL |	Primary key |
 | name |	VARCHAR(255) |	NOT NULL |
 | email |	VARCHAR(255) |	UNIQUE, NOT NULL |
@@ -97,7 +97,7 @@ JWT_REFRESH_SECRET=Secret_key
 
 ### `events`
 | Column |	Type |	Constraints |
-| :--- | :--- |
+| :--- | :--- | :--- | 
 | id |	SERIAL | Primary key |
 | title, description, category, location | TEXT |	NOT NULL |
 | date |	TIMESTAMPTZ |	NOT NULL |
@@ -109,7 +109,7 @@ JWT_REFRESH_SECRET=Secret_key
 
 ### `bookings`
 | Column |	Type |	Constraints |
-| :--- | :--- |
+| :--- | :--- | :--- | 
 | id |	SERIAL |	Primary key |
 | event_id |	INT |	NOT NULL, FK → events.id (ON DELETE CASCADE) |
 | attendee_id |	INT |	NOT NULL, FK → users.id (ON DELETE CASCADE) |
