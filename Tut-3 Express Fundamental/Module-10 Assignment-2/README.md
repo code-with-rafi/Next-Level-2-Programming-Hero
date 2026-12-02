@@ -70,11 +70,14 @@ Using EventHive, organizers can published any event with fixed seats. Where any 
 ---
 
 ## ⚙️ Environment Variable (.env)
+```
 PORT=5000
 DATABASE_URL=postgresql://user:password@host:5432/dbname
 JWT_SECRET=Secret_key
 JWT_REFRESH_SECRET=Secret_key
-*Create secret key* > node -e "console.log(require('crypto').randomBytes(32).toString('hex'))" 
+```
+> **Create secret key** node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"*
+
 
 | Variable | Description |
 | PORT | The server listen on |
