@@ -232,3 +232,13 @@
  Method : POST | Url : /api/v1/auth/referesh-token | Time : 1796192149460
 
  Method : PATCH | Url : /api/v1/bookings/1/cancel | Time : 1796192167936
+
+ Method : GET | Url : / | Time : 1796198445710
+
+ Method : GET | Url : /favicon.ico | Time : 1796198446176
+
+ Method : GET | Url : / | Time : 1796198448717
+
+ Method : GET | Url : / | Time : 1796198466554
+
+ Method : GET | Url : /api/v1/events/ | Time : 1796198679189

@@ -8,6 +8,7 @@ import { eventRouter } from "./modules/event/event.route";
 import { bookingRouter } from "./modules/booking/booking.route";
 import auth from "./middleware/auth";
 import { User_Role } from "./types";
+import globalErrorHandler from "./middleware/globalErrorHandler";
 
 
 const app = express();
@@ -24,7 +25,10 @@ app.use(express.urlencoded({extended:true}))
 app.use(logger)
 
 app.get("/",(req,res)=>{
-    res.send("hello world");
+     res.status(200).json({
+            status: true,
+            message: "Build Successfully!!"
+        });
 })
 
 
@@ -32,6 +36,6 @@ app.use("/api/v1/auth",authRouter)
 app.use("/api/v1/events",eventRouter)
 app.use("/api/v1/bookings",bookingRouter)
 
-
+app.use(globalErrorHandler)
 
 export default app;
