@@ -1,5 +1,6 @@
 import type { Request, Response } from "express";
 import { eventService } from "./event.service";
+import AppError from "../../utils/AppError";
 
 
 const createEvent = async(req:Request,res:Response)=>{
@@ -7,23 +8,37 @@ const createEvent = async(req:Request,res:Response)=>{
         const { title, description, category, date, location, total_seats, price } = req.body;
 
         if (!title || !description || !category || !date || !location) {
-            return res.status(400).json({ status: false, message: "Missing required fields" });
+            return AppError(res,{
+                statuscode:400,
+                success: false,
+                message: "Missing required fields" 
+            });
         }
         if (!Number.isInteger(total_seats) || total_seats <= 0) {
-            return res.status(400).json({ status: false, message: "total_seats must be greater than 0" });
+            return AppError(res,{
+                statuscode:400,
+                success: false,
+                message: "total_seats must be greater than 0" 
+            });
         }
         if (typeof price !== "number" || price < 0) {
-            return res.status(400).json({ status: false, message: "price must be 0 or greater" });
+            return AppError(res,{
+                statuscode:400,
+                success: false,
+                message: "price must be 0 or greater" 
+            });
         }
         const result = await eventService.createEventIntoDB(req.body,req.user!.id);
-        return res.status(200).json({
-            status: true,
+        return AppError(res, {
+            statuscode: 200,
+            success: true,
             message: "Event Created Successfully!!",
             data: result.rows[0]
         });
     } catch (error:any) {
-        return res.status(500).json({
-            status: false,
+        return AppError(res,{
+            statuscode:500,
+            success: false,
             message: error?.message,
             error : error
         });
@@ -39,14 +54,16 @@ const getAllEvents = async (req:Request,res:Response)=>{
                 message: "User Not Found"
             });
         }
-        return res.status(200).json({
-            status: true,
+        return AppError(res, {
+            statuscode: 200,
+            success: true,
             message: "Event Retrieved Successfully!!",
             data: result.rows
         });
     } catch (error:any) {
-        return res.status(500).json({
-            status: false,
+        return AppError(res,{
+            statuscode:500,
+            success: false,
             message: error?.message,
             error : error
         });
@@ -58,19 +75,22 @@ const getSingleEvents = async(req:Request,res:Response)=>{
         const {id} = req.params;
         const result = await eventService.getSingleEventFromDb(id as string);
         if(result.rowCount === 0){
-            return res.status(500).json({
-                status: false,
+            return AppError(res,{
+                statuscode:500,
+                success: false,
                 message: "Event Not Found"
             });
         }
-        return res.status(200).json({
-            status: true,
+        return AppError(res, {
+            statuscode: 200,
+            success: true,
             message: "Event Retrieved Successfully!!",
             data: result.rows[0]
         });
     } catch (error:any) {
-        return res.status(500).json({
-            status: false,
+        return AppError(res,{
+            statuscode:500,
+            success: false,
             message: error?.message,
             error : error
         });
@@ -93,8 +113,9 @@ const updateEvents = async (req:Request,res:Response)=>{
             data: result.rows[0]
         });
     } catch (error:any) {
-        return res.status(500).json({
-            status: false,
+        return AppError(res,{
+            statuscode:500,
+            success: false,
             message: error?.message,
             error : error
         });
@@ -118,8 +139,9 @@ const deleteEvents = async (req:Request,res:Response)=>{
         });
         
     } catch (error:any) {
-        return res.status(500).json({
-            status: false,
+        return AppError(res,{
+            statuscode:500,
+            success: false,
             message: error?.message,
             error : error
         });

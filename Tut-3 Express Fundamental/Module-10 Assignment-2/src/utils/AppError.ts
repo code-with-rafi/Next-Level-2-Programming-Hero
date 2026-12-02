@@ -9,7 +9,7 @@ type TResponse<T> = {
     error?: any
 }
 
-const sendResponse = <T>(res:Response, data:TResponse<T>)=>{
+const AppError = <T>(res:Response, data:TResponse<T>)=>{
     res.status(data.statuscode).json({
         success : data.success,
         message : data.message,
@@ -18,4 +18,4 @@ const sendResponse = <T>(res:Response, data:TResponse<T>)=>{
     })
 }
 
-export default sendResponse;
+export default AppError;

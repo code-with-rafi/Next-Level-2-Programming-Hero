@@ -1,5 +1,6 @@
 import type { Request, Response } from "express";
 import { bookingService } from "./booking.service";
+import AppError from "../../utils/AppError";
 
 
 const bookingEvent = async(req:Request,res:Response)=>{
@@ -7,26 +8,30 @@ const bookingEvent = async(req:Request,res:Response)=>{
         const { event_id, tickets_booked } = req.body;
 
         if (event_id <= 0) {
-            return res.status(400).json({ 
-                success: false, 
-                message: "event id must be a valid event id" 
+            return AppError(res,{
+                statuscode:400,
+                success: false,
+                message: "event id must be a valid event id"
             });
         }
         if (tickets_booked <= 0) {
-            return res.status(400).json({ 
-                success: false, 
-                message: "tickets booked must be greater than 0" 
+            return AppError(res,{
+                statuscode:400,
+                success: false,
+                message: "tickets booked must be greater than 0"
             });
         }
         const booking = await bookingService.bookingEventInDb(res,req.body,req.user!.id)
-        res.status(200).json({
-        status: true,
-        message: "Event Created Successfully!!",
-        data: booking
+        return AppError(res, {
+            statuscode: 200,
+            success: true,
+            message: "Event Created Successfully",
+            data: booking
         });
     }  catch (error:any) {
-        return res.status(500).json({
-            status: false,
+        return AppError(res,{
+            statuscode:500,
+            success: false,
             message: error?.message,
             error : error
         });
@@ -36,14 +41,16 @@ const bookingEvent = async(req:Request,res:Response)=>{
 const getAllBookingEvent = async(req:Request,res:Response)=>{
     try {
         const result = await bookingService.getAllBookingsFromDB(req.user!.id, req.user!.role)
-        res.status(200).json({
-        status: true,
-        message: "Bookings retrieved successfully",
-        data: result
+         return AppError(res, {
+            statuscode: 200,
+            success: true,
+            message: "Bookings retrieved successfully",
+            data: result
         });
     }  catch (error:any) {
-        return res.status(500).json({
-            status: false,
+        return AppError(res,{
+            statuscode:500,
+            success: false,
             message: error?.message,
             error : error
         });
@@ -67,8 +74,9 @@ const cancelBookingEvent = async(req:Request,res:Response)=>{
         });
         
     } catch (error:any) {
-        return res.status(500).json({
-            status: false,
+        return AppError(res,{
+            statuscode:500,
+            success: false,
             message: error?.message,
             error : error
         });

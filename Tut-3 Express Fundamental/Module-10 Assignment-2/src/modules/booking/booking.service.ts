@@ -1,6 +1,7 @@
 import type { Request, Response } from "express";
 import type { IBooking } from "./booking.interface";
 import { pool } from "../../db";
+import AppError from "../../utils/AppError";
 
 
 const bookingEventInDb = async(res:Response, payload:IBooking,attendee_Id: number)=>{
@@ -13,27 +14,32 @@ const bookingEventInDb = async(res:Response, payload:IBooking,attendee_Id: numbe
             [event_id]
         )
         if (eventResult.rowCount === 0) {
-            return res.status(404).json({ 
-                success: false, 
-                message: "Event not found" 
+            return AppError(res,{
+                statuscode:404,
+                success: false,
+                message: "Event not found"
             });
         }  
         const event = eventResult.rows[0];
-        if (event.organizer_id === attendee_Id) {
-            return res.status(403).json({ 
-                success: false, 
-                message: "Organizers cannot book their own events" 
+        if (event.organizer_id === attendee_Id){
+            return AppError(res,{
+                statuscode:403,
+                success: false,
+                message: "Organizers cannot book their own events"
             });
+            
         }
-        if (new Date(event.date).getTime() < Date.now()) {
-            return res.status(400).json({ 
-                success: false, 
-                message: "Event has already passed" 
+        if (new Date(event.date).getTime() < Date.now()){
+            return AppError(res,{
+                statuscode:400,
+                success: false,
+                message: "Event has already passed"
             });
         }
         if (event.available_seats < tickets_booked) {
-            return res.status(400).json({ 
-                success: false, 
+            return AppError(res,{
+                statuscode:400,
+                success: false,
                 message: event.available_seats === 0 ? "Sold out" : `Insufficient seats. Only ${event.available_seats} available` 
             });
         }
@@ -55,9 +61,9 @@ const bookingEventInDb = async(res:Response, payload:IBooking,attendee_Id: numbe
         return booking.rows[0];
     } catch (error) {
         await user.query("ROLLBACK");
-        throw error;               // keep the original error
+        throw error;               
     } finally {
-        user.release();          // always give the connection back
+        user.release();          
     }
 }
 
@@ -104,23 +110,26 @@ const cancelEventFromDb =  async(res:Response,booking_id:string,user_id:string)=
             [booking_id]
         );
         if (bookingResult.rowCount === 0) {
-            return res.status(404).json({ 
-                success: false, 
+            return AppError(res,{
+                statuscode:404,
+                success: false,
                 message: "Booking not found" 
             });
         }
         const booking = bookingResult.rows[0];
 
         if (booking.attendee_id !== user_id) {
-            return res.status(403).json({ 
-                success: false, 
+             return AppError(res,{
+                statuscode:403,
+                success: false,
                 message: "You can cancel only your own ticket" 
             });
         }
         if (booking.status === "cancelled") {
-            return res.status(400).json({ 
-                success: false, 
-                message: "Booking has been already cancelled" 
+            return AppError(res,{
+                statuscode:400,
+                success: false,
+                message: "Booking has been already cancelledt" 
             });
         }
 
