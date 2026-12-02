@@ -120,3 +120,115 @@
  Method : POST | Url : /api/v1/auth/referesh-token | Time : 1796098815853
 
  Method : DELETE | Url : /api/v1/events/1 | Time : 1796098832219
+
+ Method : GET | Url : //api/v1/bookings | Time : 1796186275395
+
+ Method : GET | Url : /api/v1/bookings | Time : 1796186285552
+
+ Method : POST | Url : /api/v1/bookings | Time : 1796186295024
+
+ Method : POST | Url : /api/v1/auth/login | Time : 1796186463347
+
+ Method : POST | Url : /api/v1/auth/referesh-token | Time : 1796186472158
+
+ Method : POST | Url : /api/v1/bookings | Time : 1796186490870
+
+ Method : POST | Url : /api/v1/bookings | Time : 1796186527773
+
+ Method : POST | Url : /api/v1/events | Time : 1796186584223
+
+ Method : POST | Url : /api/v1/events | Time : 1796186626490
+
+ Method : POST | Url : /api/v1/bookings | Time : 1796186633029
+
+ Method : GET | Url : /api/v1/events/ | Time : 1796186642953
+
+ Method : POST | Url : /api/v1/bookings | Time : 1796186677506
+
+ Method : POST | Url : /api/v1/bookings | Time : 1796186724690
+
+ Method : POST | Url : /api/v1/bookings | Time : 1796186755115
+
+ Method : POST | Url : /api/v1/bookings | Time : 1796186851468
+
+ Method : POST | Url : /api/v1/bookings | Time : 1796187257643
+
+ Method : POST | Url : /api/v1/booking | Time : 1796187313456
+
+ Method : POST | Url : /api/v1/bookings | Time : 1796187324948
+
+ Method : POST | Url : /api/v1/bookings | Time : 1796187390638
+
+ Method : POST | Url : /api/v1/bookings | Time : 1796187401344
+
+ Method : POST | Url : /api/v1/bookings | Time : 1796187411372
+
+ Method : POST | Url : /api/v1/auth/signup | Time : 1796187438722
+
+ Method : POST | Url : /api/v1/auth/login | Time : 1796187449967
+
+ Method : POST | Url : /api/v1/auth/referesh-token | Time : 1796187460261
+
+ Method : POST | Url : /api/v1/bookings | Time : 1796187477682
+
+ Method : POST | Url : /api/v1/bookings | Time : 1796187536724
+
+ Method : POST | Url : /api/v1/bookings | Time : 1796187547839
+
+ Method : POST | Url : /api/v1/bookings | Time : 1796187607397
+
+ Method : POST | Url : /api/v1/auth/login | Time : 1796187765338
+
+ Method : POST | Url : /api/v1/auth/referesh-token | Time : 1796187831357
+
+ Method : POST | Url : /api/v1/bookings | Time : 1796187883126
+
+ Method : POST | Url : /api/v1/auth/login | Time : 1796188018034
+
+ Method : POST | Url : /api/v1/auth/referesh-token | Time : 1796188069846
+
+ Method : POST | Url : /api/v1/bookings | Time : 1796188164001
+
+ Method : POST | Url : /api/v1/bookings | Time : 1796188323798
+
+ Method : POST | Url : /api/v1/auth/login | Time : 1796188890513
+
+ Method : POST | Url : /api/v1/auth/referesh-token | Time : 1796188897576
+
+ Method : POST | Url : /api/v1/bookings | Time : 1796188918787
+
+ Method : POST | Url : /api/v1/bookings | Time : 1796189041037
+
+ Method : POST | Url : /api/v1/bookings | Time : 1796189186858
+
+ Method : GET | Url : /api/v1/bookings | Time : 1796189610094
+
+ Method : GET | Url : /api/v1/bookings | Time : 1796189856310
+
+ Method : GET | Url : /api/v1/bookings | Time : 1796190152732
+
+ Method : GET | Url : /api/v1/bookings | Time : 1796190319887
+
+ Method : POST | Url : /api/v1/auth/login | Time : 1796190437607
+
+ Method : POST | Url : /api/v1/auth/referesh-token | Time : 1796190454293
+
+ Method : GET | Url : /api/v1/bookings | Time : 1796190475010
+
+ Method : PATCH | Url : /api/v1/booking/1/cancel | Time : 1796190907378
+
+ Method : PATCH | Url : /api/v1/booking/1/cancel | Time : 1796190974777
+
+ Method : PATCH | Url : /api/v1/booking/1/cancel | Time : 1796191529903
+
+ Method : PATCH | Url : /api/v1/booking/1/cancel | Time : 1796191602385
+
+ Method : PATCH | Url : /api/v1/booking/1/cancel | Time : 1796191674658
+
+ Method : PATCH | Url : /api/v1/bookings/1/cancel | Time : 1796192118784
+
+ Method : POST | Url : /api/v1/auth/login | Time : 1796192140775
+
+ Method : POST | Url : /api/v1/auth/referesh-token | Time : 1796192149460
+
+ Method : PATCH | Url : /api/v1/bookings/1/cancel | Time : 1796192167936

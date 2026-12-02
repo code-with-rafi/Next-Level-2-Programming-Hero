@@ -5,6 +5,9 @@ import { logger } from "./middleware/logger";
 import cookieParser from "cookie-parser"
 import cors from "cors"
 import { eventRouter } from "./modules/event/event.route";
+import { bookingRouter } from "./modules/booking/booking.route";
+import auth from "./middleware/auth";
+import { User_Role } from "./types";
 
 
 const app = express();
@@ -27,6 +30,7 @@ app.get("/",(req,res)=>{
 
 app.use("/api/v1/auth",authRouter)
 app.use("/api/v1/events",eventRouter)
+app.use("/api/v1/bookings",bookingRouter)
 
 
 

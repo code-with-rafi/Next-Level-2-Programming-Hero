@@ -42,19 +42,14 @@ export const initDB = async ()=>{
         await pool.query(`
             CREATE TABLE IF NOT EXISTS bookings(
                 id SERIAL PRIMARY KEY,
-                event_id INT NOT NULL,
-                attendee_id INT NOT NULL, 
-                tickets_booked TEXT NOT NULL,
-                total_price TIMESTAMP NOT NULL, 
-                status VARCHAR(15) DEFAULT 'confirmed',
-                price NUMERIC(10,2) NOT NULL CHECK (price>=0), 
-                organizer_id INT NOT NULL,
-
-                create_at TIMESTAMP DEFAULT NOW(),
-                updated_at TIMESTAMP DEFAULT NOW(),
-
-                FOREIGN KEY(event_id) REFERENCES events(id) ON DELETE CASCADE,
-                FOREIGN KEY(attendee_id) REFERENCES users(id) ON DELETE CASCADE
+                event_id INT NOT NULL REFERENCES events(id) ON DELETE CASCADE,
+                attendee_id INT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+                tickets_booked INT NOT NULL CHECK (tickets_booked > 0),
+                total_price NUMERIC(10,2) NOT NULL,
+                status VARCHAR(15) NOT NULL DEFAULT 'confirmed'
+                    CHECK (status IN ('confirmed','cancelled')),
+                created_at TIMESTAMPTZ DEFAULT NOW(),
+                updated_at TIMESTAMPTZ DEFAULT NOW()
             )
         `);
         console.log("Database created successfully");
