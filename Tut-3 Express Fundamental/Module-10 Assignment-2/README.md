@@ -2,7 +2,7 @@
 
 > **Event & Ticket Booking Platform** > *A moduler backend for managing community event, ticket booking and role based authenthication.*
 
-# 🔗 Projects Links 
+## 🔗 Projects Links 
 
 | | |
 | :--- | :--- |
