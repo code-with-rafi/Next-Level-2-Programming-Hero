@@ -3,19 +3,17 @@ import jwt, { type JwtPayload } from 'jsonwebtoken';
 import config from "../config";
 import { pool } from "../db";
 import type { Role } from "../types";
+import AppError from "../utils/AppError";
 
 
 const auth = (...roles : Role[])=>{
     return async (req:Request, res:Response, next:NextFunction)=>{
             try {
-                // console.log("this is protected route");
-                // console.log(req.headers); 
-                // console.log(req.headers.authorization);
-
                 // check if the token exits
                 const token = req.headers.authorization;
                 if(!token){
-                    return res.status(401).json({
+                    return AppError(res,{
+                        statuscode:401,
                         success : false,
                         message : "Unauthorized Access"
                     });
@@ -27,14 +25,16 @@ const auth = (...roles : Role[])=>{
                     `,[decode.email]);
                 // console.log(user.rows[0]);
                 if(user.rowCount === 0){
-                    return res.status(404).json({
+                    return AppError(res,{
+                        statuscode:404,
                         success : false,
-                        message : "User not found"
+                        message : "User Not Found"
                     });
                 }
                 console.log(roles);
                 if(roles.length && !roles.includes(user.rows[0].role)){
-                    return res.status(401).json({
+                    return AppError(res,{
+                        statuscode:401,
                         success : false,
                         message : "Unauthorized Access"
                     });
