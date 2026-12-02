@@ -14,7 +14,7 @@ import globalErrorHandler from "./middleware/globalErrorHandler";
 const app = express();
 
 const corsOptions = {
-    origin : [`http://localhost:${config.port}/`],
+    origin : [`http://localhost:${config.port}/`,"https://event-management-sigma-one.vercel.app"],
     optionSuccessStatus : 200
 }
 app.use(cors(corsOptions))
