@@ -154,7 +154,7 @@ JWT_REFRESH_SECRET=Secret_key
 | 6 |	PATCH	 |/events/:id |	Organizer (owner) |
 | 7 |	DELETE |	/events/:id |	Organizer (owner) |
 | 8 |	POST |	/bookings |	Authenticated |
-| 9 |	GET	/bookings |	Authenticated
+| 9 |	GET | /bookings |	Authenticated
 | 10 | PATCH |	/bookings/:id/cancel |	Authenticated (booking owner) |
 
 ### Standard response formats
