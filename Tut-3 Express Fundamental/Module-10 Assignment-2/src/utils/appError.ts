@@ -1,0 +1,12 @@
+export type FieldError = { field: string; message: string };
+
+class AppError extends Error {
+  constructor(
+    public statusCode: number,
+    message: string,
+    public errors?: FieldError[]
+  ) {
+    super(message);
+  }
+}
+export default AppError;

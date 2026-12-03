@@ -1,7 +1,7 @@
 import type { Request, Response } from "express";
 import type { IBooking } from "./booking.interface";
 import { pool } from "../../db";
-import AppError from "../../utils/AppError";
+import AppError from "../../utils/sendResponse";
 
 
 const bookingEventInDb = async(res:Response, payload:IBooking,attendee_Id: number)=>{

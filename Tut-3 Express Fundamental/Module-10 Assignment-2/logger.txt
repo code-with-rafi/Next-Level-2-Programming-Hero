@@ -242,3 +242,69 @@
  Method : GET | Url : / | Time : 1796198466554
 
  Method : GET | Url : /api/v1/events/ | Time : 1796198679189
+
+ Method : POST | Url : /api/v1/auth/signup | Time : 1796268689558
+
+ Method : POST | Url : /api/v1/auth/login | Time : 1796268936569
+
+ Method : POST | Url : /api/v1/auth/login | Time : 1796270588517
+
+ Method : POST | Url : /api/v1/events | Time : 1796271868261
+
+ Method : POST | Url : /api/v1/events | Time : 1796271891238
+
+ Method : POST | Url : /api/v1/auth/login | Time : 1796271897644
+
+ Method : POST | Url : /api/v1/events | Time : 1796271919678
+
+ Method : POST | Url : /api/v1/auth/signup | Time : 1796271953220
+
+ Method : POST | Url : /api/v1/auth/login | Time : 1796271965235
+
+ Method : POST | Url : /api/v1/auth/signup | Time : 1796272003476
+
+ Method : POST | Url : /api/v1/auth/login | Time : 1796272016160
+
+ Method : POST | Url : /api/v1/events | Time : 1796272033359
+
+ Method : POST | Url : /api/v1/events | Time : 1796272097555
+
+ Method : GET | Url : /api/v1/events/ | Time : 1796272130636
+
+ Method : GET | Url : /api/v1/events/ | Time : 1796272276348
+
+ Method : GET | Url : /api/v1/events/ | Time : 1796272390826
+
+ Method : GET | Url : /api/v1/events/ | Time : 1796272411535
+
+ Method : GET | Url : /api/v1/events/ | Time : 1796272503267
+
+ Method : GET | Url : /api/v1/events/1 | Time : 1796272655466
+
+ Method : GET | Url : /api/v1/events/2 | Time : 1796272677027
+
+ Method : GET | Url : /api/v1/events/4 | Time : 1796272681819
+
+ Method : GET | Url : /api/v1/events/4 | Time : 1796273554266
+
+ Method : GET | Url : /api/v1/events/ | Time : 1796273559122
+
+ Method : POST | Url : /api/v1/events | Time : 1796273572261
+
+ Method : PUT | Url : /api/v1/events/1 | Time : 1796273948757
+
+ Method : PUT | Url : /api/v1/events/3 | Time : 1796273988004
+
+ Method : PUT | Url : /api/v1/events/2 | Time : 1796273994924
+
+ Method : PUT | Url : /api/v1/events/2 | Time : 1796274026640
+
+ Method : PUT | Url : /api/v1/events/4 | Time : 1796275688757
+
+ Method : DELETE | Url : /api/v1/events/4 | Time : 1796275904154
+
+ Method : GET | Url : /api/v1/events/ | Time : 1796275917404
+
+ Method : GET | Url : /api/v1/events/4 | Time : 1796275925005
+
+ Method : PUT | Url : /api/v1/events/4 | Time : 1796275937914

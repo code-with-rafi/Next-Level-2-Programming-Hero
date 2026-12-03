@@ -1,6 +1,6 @@
 import type { Request, Response } from "express";
 import { bookingService } from "./booking.service";
-import AppError from "../../utils/AppError";
+import AppError from "../../utils/sendResponse";
 
 
 const bookingEvent = async(req:Request,res:Response)=>{
