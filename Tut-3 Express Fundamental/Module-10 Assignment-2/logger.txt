@@ -308,3 +308,31 @@
  Method : GET | Url : /api/v1/events/4 | Time : 1796275925005
 
  Method : PUT | Url : /api/v1/events/4 | Time : 1796275937914
+
+ Method : POST | Url : /api/v1/auth/signup | Time : 1796278223117
+
+ Method : POST | Url : /api/v1/auth/login | Time : 1796278231085
+
+ Method : POST | Url : /api/v1/auth/login | Time : 1796278242515
+
+ Method : POST | Url : /api/v1/bookings | Time : 1796278259845
+
+ Method : POST | Url : /api/v1/bookings | Time : 1796278279612
+
+ Method : GET | Url : /api/v1/bookings | Time : 1796278292328
+
+ Method : POST | Url : /api/v1/bookings | Time : 1796278305093
+
+ Method : POST | Url : /api/v1/bookings | Time : 1796278313672
+
+ Method : GET | Url : /api/v1/events/ | Time : 1796278320563
+
+ Method : POST | Url : /api/v1/bookings | Time : 1796278332618
+
+ Method : GET | Url : /api/v1/bookings | Time : 1796278342613
+
+ Method : PATCH | Url : /api/v1/bookings/1/cancel | Time : 1796278375410
+
+ Method : PATCH | Url : /api/v1/bookings/3/cancel | Time : 1796278397167
+
+ Method : PATCH | Url : /api/v1/bookings/3/cancel | Time : 1796278403409

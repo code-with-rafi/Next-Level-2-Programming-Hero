@@ -1,74 +1,64 @@
 import type { Request, Response } from "express";
 import type { IBooking } from "./booking.interface";
 import { pool } from "../../db";
-import AppError from "../../utils/sendResponse";
+import AppError from "../../utils/appError";
 
 
-const bookingEventInDb = async(res:Response, payload:IBooking,attendee_Id: number)=>{
-    const {event_id, tickets_booked} = payload ;
-    const user = await pool.connect();
+const withTransaction = async <T>(fn: (client: any) => Promise<T>): Promise<T> => {
+    const client = await pool.connect();
     try {
-        await user.query("BEGIN");
-        const eventResult = await user.query(
-            `SELECT * FROM events WHERE id = $1 FOR UPDATE`,
-            [event_id]
-        )
-        if (eventResult.rowCount === 0) {
-            return AppError(res,{
-                statuscode:404,
-                success: false,
-                message: "Event not found"
-            });
-        }  
-        const event = eventResult.rows[0];
-        if (event.organizer_id === attendee_Id){
-            return AppError(res,{
-                statuscode:403,
-                success: false,
-                message: "Organizers cannot book their own events"
-            });
-            
+        await client.query("BEGIN");
+        const result = await fn(client);
+        await client.query("COMMIT");
+        return result;
+    } catch (error) {
+        await client.query("ROLLBACK");
+        throw error;
+    } finally {
+        client.release();
+    }
+};
+
+
+const bookingEventInDb = async (payload: IBooking, userId: number) => {
+    const { event_id, tickets_booked } = payload;
+
+    return withTransaction(async (client) => {
+        // 1. event exists?
+        const eventRes = await client.query(`SELECT * FROM events WHERE id = $1 FOR UPDATE`, [event_id]);
+        if (eventRes.rowCount === 0) throw new AppError(404, "Event not found");
+        const event = eventRes.rows[0];
+
+        // 2. organizer cannot book own event
+        if (event.organizer_id === userId) {
+            throw new AppError(403, "Organizers cannot book tickets for their own events");
         }
-        if (new Date(event.date).getTime() < Date.now()){
-            return AppError(res,{
-                statuscode:400,
-                success: false,
-                message: "Event has already passed"
-            });
+        // 3. event already passed
+        if (new Date(event.date) <= new Date()) {
+            throw new AppError(400, "Cannot book an event that has already passed");
         }
+        // 4. enough seats?
         if (event.available_seats < tickets_booked) {
-            return AppError(res,{
-                statuscode:400,
-                success: false,
-                message: event.available_seats === 0 ? "Sold out" : `Insufficient seats. Only ${event.available_seats} available` 
-            });
+            throw new AppError(400, "Insufficient available seats for this event");
         }
-        await user.query(
-            `UPDATE events
-             SET available_seats = available_seats - $1, updated_at = NOW()
-             WHERE id = $2`,
+
+        // 5 + 6. decrement seats, insert booking (total_price = price * tickets)
+        await client.query(
+            `UPDATE events SET available_seats = available_seats - $1, updated_at = NOW() WHERE id = $2`,
             [tickets_booked, event_id]
         );
-
-        const booking = await user.query(
-            `INSERT INTO bookings (event_id, attendee_id, tickets_booked, total_price, status)
-             VALUES ($1, $2, $3::int, $4::numeric * $3::int, 'confirmed')
+        const booking = await client.query(
+            `INSERT INTO bookings (event_id, attendee_id, tickets_booked, total_price)
+             VALUES ($1, $2, $3::int, ROUND($4::numeric * $3::int, 2))
              RETURNING *`,
-            [event_id, attendee_Id, tickets_booked, event.price]
+            [event_id, userId, tickets_booked, event.price]
         );
+        return booking;
+    });
+};
 
-        await user.query("COMMIT");
-        return booking.rows[0];
-    } catch (error) {
-        await user.query("ROLLBACK");
-        throw error;               
-    } finally {
-        user.release();          
-    }
-}
-
-const getAllBookingsFromDB = async (userId: number, role: string) => {
-    const baseQuery = `
+const getAllBookingsFromDB = async (userId: number) => {
+    const result = await pool.query(`
         SELECT
             b.id,
             json_build_object(
@@ -83,80 +73,40 @@ const getAllBookingsFromDB = async (userId: number, role: string) => {
             b.created_at
         FROM bookings b
         JOIN events e ON e.id = b.event_id
-    `;
+    `);
 
-    if (role === "organizer") {
-        const result = await pool.query(
-            `${baseQuery} WHERE e.organizer_id = $1 ORDER BY b.created_at DESC`,
-            [userId]
-        );
-        return result.rows;
-    }
-
-    const result = await pool.query(
-        `${baseQuery} WHERE b.attendee_id = $1 ORDER BY b.created_at DESC`,
-        [userId]
-    );
     return result.rows;
 };
 
-const cancelEventFromDb =  async(res:Response,booking_id:string,user_id:string)=>{
-    const user = await pool.connect();
+const cancelEventFromDb =  async (bookingId: string, userId: string) => {
+    return withTransaction(async (client) => {
+        // 1. exists (404), then owner (403)
+        const bookingRes = await client.query(`SELECT * FROM bookings WHERE id = $1 FOR UPDATE`, [bookingId]);
+        if (bookingRes.rowCount === 0) throw new AppError(404, "Booking not found");
+        const booking = bookingRes.rows[0];
+        if (booking.attendee_id !== userId) throw new AppError(403, "Forbidden");
 
-    try {
-        await user.query("BEGIN");
-        const bookingResult = await user.query(
-            `SELECT * FROM bookings WHERE id = $1 FOR UPDATE`,
-            [booking_id]
+        // 2. already cancelled
+        if (booking.status === "cancelled") throw new AppError(409, "Booking is already cancelled");
+
+        // 3. event already started
+        const eventRes = await client.query(`SELECT date FROM events WHERE id = $1 FOR UPDATE`, [booking.event_id]);
+        if (new Date(eventRes.rows[0].date) <= new Date()) {
+            throw new AppError(400, "Cannot cancel a booking after the event has started");
+        }
+
+        // 4. cancel + give seats back
+        const updated = await client.query(
+            `UPDATE bookings SET status = 'cancelled', updated_at = NOW() WHERE id = $1 RETURNING *`,
+            [bookingId]
         );
-        if (bookingResult.rowCount === 0) {
-            return AppError(res,{
-                statuscode:404,
-                success: false,
-                message: "Booking not found" 
-            });
-        }
-        const booking = bookingResult.rows[0];
-
-        if (booking.attendee_id !== user_id) {
-             return AppError(res,{
-                statuscode:403,
-                success: false,
-                message: "You can cancel only your own ticket" 
-            });
-        }
-        if (booking.status === "cancelled") {
-            return AppError(res,{
-                statuscode:400,
-                success: false,
-                message: "Booking has been already cancelledt" 
-            });
-        }
-
-        await user.query(
-            `UPDATE events
-             SET available_seats = available_seats + $1, updated_at = NOW()
-             WHERE id = $2`,
+        await client.query(
+            `UPDATE events SET available_seats = available_seats + $1, updated_at = NOW() WHERE id = $2`,
             [booking.tickets_booked, booking.event_id]
         );
-
-        const updated = await user.query(
-            `UPDATE bookings
-             SET status = 'cancelled', updated_at = NOW()
-             WHERE id = $1
-             RETURNING *`,
-            [booking_id]
-        );
-
-        await user.query("COMMIT");
         return updated.rows[0];
-    } catch (error) {
-        await user.query("ROLLBACK");
-        throw error;
-    } finally {
-        user.release();
-    }
-}
+    });
+};
 
 export const bookingService = {
     bookingEventInDb,
